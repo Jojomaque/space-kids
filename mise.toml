@@ -1,0 +1,64 @@
+[settings]
+lockfile = true
+
+[tools]
+bun = "1.4"
+node = "24"
+hk = "2.18"
+pkl = "latest"
+"npm:markdownlint-cli2" = "0.23.2"
+"npm:aislop" = "0.24.0"
+"npm:ctxharness" = "0.4.6"
+"github:agent-sh/agnix" = "0.59.3"
+"github:ryckakas/bonsai-lint" = "0.5.1"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.install]
+description = "Install dependencies"
+run = "bun install --frozen-lockfile"
+
+[tasks.format]
+description = "Format with Prettier"
+run = "bun run format"
+
+[tasks.lint]
+description = "Run ESLint"
+run = "bun run lint"
+
+[tasks.typecheck]
+description = "Type-check with tsc"
+run = "bun run typecheck"
+
+[tasks.test]
+description = "Run bun test with the coverage gate"
+run = "bun run test"
+
+[tasks."format:check"]
+description = "Check formatting with Prettier"
+run = "bun run format:check"
+
+[tasks."lint:agents"]
+description = "Lint AI agent config files (CLAUDE.md) with agnix"
+run = "agnix ."
+
+[tasks."lint:context"]
+description = "Check that docs match the repository with ctxharness"
+run = "ctxharness check"
+
+[tasks.complexity]
+description = "Cognitive complexity with bonsai-lint"
+run = "bonsai-lint src --over typescript=15"
+
+[tasks.slop]
+description = "Quality gate for AI-generated code with aislop"
+run = "aislop ci"
+
+[tasks."lint:md"]
+description = "Lint Markdown"
+run = "markdownlint-cli2"
+
+[tasks.check]
+description = "Everything CI runs"
+depends = ["lint", "lint:md", "lint:agents", "lint:context", "complexity", "slop", "format:check", "typecheck", "test"]
