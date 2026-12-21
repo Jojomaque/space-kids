@@ -1,0 +1,40 @@
+[tools]
+bun = "1.4"
+node = "24"
+hk = "2.18"
+pkl = "latest"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.install]
+description = "Install dependencies"
+run = "bun install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the Vite dev server"
+run = "bun run dev"
+
+[tasks.lint]
+description = "Run ESLint"
+run = "bun run lint"
+
+[tasks.format]
+description = "Format with Prettier"
+run = "bun run format"
+
+[tasks.typecheck]
+description = "Type-check with tsc"
+run = "bun run typecheck"
+
+[tasks.test]
+description = "Run Vitest"
+run = "bun run test"
+
+[tasks.build]
+description = "Build to dist/"
+run = "bun run build"
+
+[tasks.check]
+description = "Everything CI runs"
+depends = ["lint", "typecheck", "test", "build"]
