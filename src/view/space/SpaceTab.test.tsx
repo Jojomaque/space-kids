@@ -3,6 +3,7 @@ import { render } from '@testing-library/react';
 import {
   callsNamed,
   createFakeCanvasDeps,
+  createFakeQuizViewModel,
   createFakeSound,
   createFakeSpaceViewModel,
 } from '../../test-utils';
@@ -17,6 +18,7 @@ const setup = (overrides = {}) => {
     <SpaceTab
       space={space.viewModel}
       sound={createFakeSound().sound}
+      quiz={createFakeQuizViewModel().viewModel}
       stars={stars}
       canvasDeps={canvas.deps}
     />,
@@ -25,12 +27,13 @@ const setup = (overrides = {}) => {
 };
 
 describe('SpaceTab', () => {
-  it('shows the title, the caption and the controls', () => {
+  it('shows the title, the caption, the controls and the quiz', () => {
     const { getByRole, getByText } = setup();
     expect(getByRole('heading', { name: /Storybook Explorer/ })).toBeTruthy();
     expect(getByText('space caption')).toBeTruthy();
     expect(getByText(/Super Slow/)).toBeTruthy();
     expect(getByText(/Jump to Season/)).toBeTruthy();
+    expect(getByRole('heading', { name: /Space Picture Quiz/ })).toBeTruthy();
   });
 
   it('moves the simulation and draws it on every frame', () => {

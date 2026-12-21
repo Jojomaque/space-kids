@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { fireEvent, render } from '@testing-library/react';
+import { FEEDBACK_CORRECT, FEEDBACK_WRONG } from '../../model';
 import { createFakeCanvasDeps } from '../../test-utils';
 import { App } from './App';
 
@@ -18,6 +19,18 @@ describe('App', () => {
     const { getByText, getByRole } = setup();
     fireEvent.click(getByRole('button', { name: /Summer/ }));
     expect(getByText(/Summer in the North/)).toBeTruthy();
+  });
+
+  it('cheers a correct quiz answer', () => {
+    const { getByText } = setup();
+    fireEvent.click(getByText(/Sleepy Owl/));
+    expect(getByText(FEEDBACK_CORRECT)).toBeTruthy();
+  });
+
+  it('encourages another try after a wrong answer', () => {
+    const { getByText } = setup();
+    fireEvent.click(getByText(/Morning Bird/));
+    expect(getByText(FEEDBACK_WRONG)).toBeTruthy();
   });
 
   it('turns the sound off and on', () => {
