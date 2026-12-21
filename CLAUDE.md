@@ -80,7 +80,7 @@ the body background). Class names must be written in full so Tailwind can see th
 
 - Work on a feature branch; never commit to `main`. Use conventional commits.
 - Pre-commit runs `hk` (Prettier, ESLint, `tsc`). Do not skip it. After a fresh clone, run `hk install`.
-- Pushing to `main` deploys to GitHub Pages.
+- Pull requests and `main` run all checks. Only a push to `main` deploys to GitHub Pages.
 
 ## Gotchas
 

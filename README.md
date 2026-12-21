@@ -60,8 +60,8 @@ Dependencies point one way: `view` depends on `viewmodel`, and `viewmodel` depen
 
 ## Deployment
 
-Every push to `main` builds the site and deploys `dist/` to GitHub Pages. Pull requests run the same checks without
-deploying.
+Pull requests and pushes to `main` run lint, format, test and build. Only a push to `main` deploys `dist/` to
+GitHub Pages, after the checks pass.
 
 One-off setup in the repository on GitHub: **Settings, Pages, Source: GitHub Actions**.
 
