@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { createSantaState } from './create-santa-state';
 import { startSantaStage } from './start-santa-stage';
 

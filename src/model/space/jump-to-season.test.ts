@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { createSimulation } from './create-simulation';
 import { jumpToSeason } from './jump-to-season';
 
@@ -19,6 +19,6 @@ describe('jumpToSeason', () => {
     const sim = createSimulation();
     sim.viewMode = 'solar';
     jumpToSeason(sim, 'summer');
-    expect(sim.viewMode).toBe('orbit');
+    expect(sim.viewMode as string).toBe('orbit');
   });
 });

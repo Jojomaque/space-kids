@@ -1,3 +1,6 @@
+import { z } from 'zod';
+
 export type RandomFn = () => number;
 
-export type Star = { x: number; y: number; r: number; p: number };
+export const StarSchema = z.object({ x: z.number(), y: z.number(), r: z.number(), p: z.number() });
+export type Star = z.infer<typeof StarSchema>;

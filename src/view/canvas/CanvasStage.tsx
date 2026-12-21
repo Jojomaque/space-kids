@@ -1,26 +1,32 @@
 import { useEffect, useRef } from 'react';
-import type { FrameHandler } from './types';
+import { createDefaultCanvasDeps } from './create-default-canvas-deps';
+import type { CanvasDeps, FrameHandler } from './types';
 
-type CanvasStageProps = { label: string; onFrame: FrameHandler };
+type CanvasStageProps = { label: string; onFrame: FrameHandler; deps?: CanvasDeps };
 
-export const CanvasStage = ({ label, onFrame }: CanvasStageProps) => {
+export const CanvasStage = ({ label, onFrame, deps }: CanvasStageProps) => {
   const wrapper = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const latestFrame = useRef(onFrame);
+  const latest = useRef({ onFrame, deps });
 
   useEffect(() => {
-    latestFrame.current = onFrame;
+    latest.current = { onFrame, deps };
   });
 
   useEffect(() => {
     const box = wrapper.current;
     const surface = canvas.current;
-    const ctx = surface?.getContext('2d');
-    if (!box || !surface || !ctx) return;
+    if (!box || !surface) return;
+    const { getContext, requestFrame, cancelFrame, observeResize, measure, getPixelRatio } = {
+      ...createDefaultCanvasDeps(),
+      ...latest.current.deps,
+    };
+    const ctx = getContext(surface);
+    if (!ctx) return;
 
     const resize = () => {
-      const ratio = window.devicePixelRatio || 1;
-      const { width, height } = box.getBoundingClientRect();
+      const ratio = getPixelRatio();
+      const { width, height } = measure(box);
       if (width > 0) {
         surface.width = width * ratio;
         surface.height = height * ratio;
@@ -28,24 +34,22 @@ export const CanvasStage = ({ label, onFrame }: CanvasStageProps) => {
       }
     };
     resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(box);
+    const stopObserving = observeResize(box, resize);
 
     let handle = 0;
     const loop = (time: number) => {
-      const width = box.clientWidth;
-      const height = box.clientHeight;
+      const { width, height } = measure(box);
       if (width) {
         ctx.clearRect(0, 0, width, height);
-        latestFrame.current(ctx, width, height, time);
+        latest.current.onFrame(ctx, width, height, time);
       }
-      handle = requestAnimationFrame(loop);
+      handle = requestFrame(loop);
     };
-    handle = requestAnimationFrame(loop);
+    handle = requestFrame(loop);
 
     return () => {
-      cancelAnimationFrame(handle);
-      observer.disconnect();
+      cancelFrame(handle);
+      stopObserving();
     };
   }, []);
 

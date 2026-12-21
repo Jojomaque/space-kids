@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { answerQuestion } from './answer-question';
 import type { QuizQuestion } from './types';
 

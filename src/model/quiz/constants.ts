@@ -1,9 +1,9 @@
-import type { QuizQuestion } from './types';
+import { QuizQuestionSchema } from './types';
 
 export const FEEDBACK_CORRECT = '🎉 Yay! You got it right!';
 export const FEEDBACK_WRONG = '🤔 Almost! Try the other button!';
 
-export const SPACE_QUESTIONS: readonly QuizQuestion[] = [
+export const SPACE_QUESTIONS = QuizQuestionSchema.array().parse([
   {
     id: 1,
     prompt: '1. Which helper lives on the dark bedtime side?',
@@ -28,9 +28,9 @@ export const SPACE_QUESTIONS: readonly QuizQuestion[] = [
       { label: '🎈 The Sun turns off', correct: false },
     ],
   },
-];
+]);
 
-export const SANTA_QUESTIONS: readonly QuizQuestion[] = [
+export const SANTA_QUESTIONS = QuizQuestionSchema.array().parse([
   {
     id: 4,
     prompt: "1. Which star sits right above Earth's North Pole?",
@@ -47,4 +47,4 @@ export const SANTA_QUESTIONS: readonly QuizQuestion[] = [
       { label: '❄️ It is glued to a cloud', correct: false },
     ],
   },
-];
+]);

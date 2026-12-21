@@ -1,11 +1,11 @@
-import type { Planet, Season, SpeedMode, SpeedRates, ViewMode } from './types';
+import { PlanetSchema, type Season, type SpeedMode, type SpeedRates, type ViewMode } from './types';
 
 export const TILT_RAD = (23.4 * Math.PI) / 180;
 
 export const INITIAL_MOON_ANGLE = 0.8;
 export const SEASON_MOON_OFFSET = 0.9;
 
-export const PLANET_TEMPLATES: readonly Planet[] = [
+export const PLANET_TEMPLATES = PlanetSchema.array().parse([
   { name: 'Mercury', dist: 0.16, r: 4, color: '#9ca3af', speed: 2.4, angle: 0.3 },
   { name: 'Venus', dist: 0.24, r: 6, color: '#fcd34d', speed: 1.6, angle: 2.1 },
   { name: 'Earth', dist: 0.33, r: 7, color: '#3b82f6', speed: 1.0, angle: 0.0, isEarth: true },
@@ -14,7 +14,7 @@ export const PLANET_TEMPLATES: readonly Planet[] = [
   { name: 'Saturn', dist: 0.7, r: 12, color: '#fde047', speed: 0.3, angle: 5.1, hasRing: true },
   { name: 'Uranus', dist: 0.83, r: 9, color: '#67e8f9', speed: 0.2, angle: 3.3 },
   { name: 'Neptune', dist: 0.94, r: 9, color: '#6366f1', speed: 0.14, angle: 0.7 },
-];
+]);
 
 export const SPEED_RATES: Record<SpeedMode, SpeedRates> = {
   slow: { orbit: 0.0022, spin: 0.025, moon: 0.022 },

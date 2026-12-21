@@ -20,6 +20,7 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'react-refresh/only-export-components': 'error',
       // TypeScript standards, Rule 1: arrow functions only
       'func-style': ['error', 'expression'],
@@ -44,7 +45,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['src/**/*.test.ts'],
+    files: ['src/**/*.test.{ts,tsx}'],
     rules: { 'local/one-function-per-module': 'off' },
   },
   {

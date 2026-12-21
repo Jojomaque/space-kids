@@ -1,0 +1,7 @@
+[test]
+preload = ["./test/register-dom.ts", "./test/cleanup.ts"]
+coverage = true
+coverageReporter = ["text"]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["test/**", "src/main.tsx", "**/index.ts", "**/types.ts", "**/constants.ts", "src/test-utils/**"]
+coverageThreshold = 0.9

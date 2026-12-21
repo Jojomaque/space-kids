@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { createSimulation } from './create-simulation';
 import { lineUpEclipse } from './line-up-eclipse';
 
@@ -8,8 +8,8 @@ describe('lineUpEclipse', () => {
     sim.viewMode = 'solar';
     sim.earthOrbitAngle = 1;
     lineUpEclipse(sim);
-    expect(sim.viewMode).toBe('orbit');
-    expect(sim.speedMode).toBe('pause');
+    expect(sim.viewMode as string).toBe('orbit');
+    expect(sim.speedMode as string).toBe('pause');
     expect(sim.moonOrbitAngle).toBeCloseTo(1 + Math.PI);
   });
 });

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'bun:test';
 import { createSimulation } from './create-simulation';
 import { tickSimulation } from './tick-simulation';
 

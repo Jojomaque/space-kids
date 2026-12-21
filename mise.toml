@@ -60,7 +60,7 @@ description = "Type-check with tsc"
 run = "bun run typecheck"
 
 [tasks.test]
-description = "Run Vitest"
+description = "Run bun test with the coverage gate"
 run = "bun run test"
 
 [tasks.build]
