@@ -18,7 +18,7 @@ Live site: <https://jojomaque.github.io/space-kids/>
 | Build           | Vite                                                                               |
 | Lint, format    | ESLint (typescript-eslint), Prettier                                               |
 | Extra linters   | markdownlint-cli2, agnix, ctxharness, bonsai-lint, aislop (installed through mise) |
-| Tests           | Vitest, with a 90% coverage gate on the model                                      |
+| Tests           | bun test with happy-dom, 90% coverage gate                                         |
 | Git hooks       | [hk](https://hk.jdx.dev) (`hk.pkl`)                                                |
 | Deployment      | GitHub Actions to GitHub Pages (`.github/workflows/pages.yml`)                     |
 
@@ -40,14 +40,16 @@ mise run dev        # start the dev server
 | `mise run format`       | Prettier, writing changes                    |
 | `mise run format:check` | Prettier, check only                         |
 | `mise run typecheck`    | `tsc --noEmit`                               |
-| `mise run test`         | Vitest with coverage                         |
+| `mise run test`         | bun test with coverage                       |
 | `mise run build`        | Type-check, then build to `dist/`            |
 | `mise run check`        | Lint, type-check, test and build, as CI does |
 
 ## Project layout
 
-The code follows MVVM. Each layer has one folder, and inside it files are grouped by domain (`space`, `santa`,
-`quiz`).
+For the full guide (layers, the animation loop, how to add things, design decisions), read
+[`docs/architecture.md`](docs/architecture.md).
+
+The code follows MVVM. Each layer has one folder, and inside it files are grouped by domain (`space`, `santa`, `quiz`).
 
 ```text
 src/
@@ -60,8 +62,8 @@ Dependencies point one way: `view` depends on `viewmodel`, and `viewmodel` depen
 
 ## Deployment
 
-Pull requests and pushes to `main` run lint, format, test and build. Only a push to `main` deploys `dist/` to
-GitHub Pages, after the checks pass.
+Pull requests and pushes to `main` run lint, format, test and build. Only a push to `main` deploys `dist/` to GitHub
+Pages, after the checks pass.
 
 One-off setup in the repository on GitHub: **Settings, Pages, Source: GitHub Actions**.
 

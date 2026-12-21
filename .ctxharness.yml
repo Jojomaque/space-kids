@@ -22,6 +22,13 @@ assertions:
     scanner: literalInMd
     scannerArgs:
       literal: 'vite.config.ts'
+  - id: path-docs-architecture-md
+    extractor: fileExists
+    extractorArgs:
+      path: 'docs/architecture.md'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'docs/architecture.md'
   - id: path-view-canvas-CanvasStage-tsx
     extractor: fileExists
     extractorArgs:
