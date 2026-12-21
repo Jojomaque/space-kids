@@ -1,0 +1,32 @@
+[settings]
+lockfile = true
+
+[tools]
+bun = "1.4"
+node = "24"
+hk = "2.18"
+pkl = "latest"
+"npm:markdownlint-cli2" = "0.23.2"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.install]
+description = "Install dependencies"
+run = "bun install --frozen-lockfile"
+
+[tasks.format]
+description = "Format with Prettier"
+run = "bun run format"
+
+[tasks."format:check"]
+description = "Check formatting with Prettier"
+run = "bun run format:check"
+
+[tasks."lint:md"]
+description = "Lint Markdown"
+run = "markdownlint-cli2"
+
+[tasks.check]
+description = "Everything CI runs"
+depends = ["lint:md", "format:check"]
