@@ -29,3 +29,10 @@ assertions:
     scanner: literalInMd
     scannerArgs:
       literal: 'view/canvas/CanvasStage.tsx'
+  - id: path-docs-architecture-md
+    extractor: fileExists
+    extractorArgs:
+      path: 'docs/architecture.md'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'docs/architecture.md'

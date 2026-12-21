@@ -57,6 +57,9 @@ src/
 
 Dependencies point one way: `view` depends on `viewmodel`, and `viewmodel` depends on `model`.
 
+For the full guide (layers, the animation loop, how to add things, design decisions), read
+[`docs/architecture.md`](docs/architecture.md).
+
 ## Contributing
 
 Read `CLAUDE.md` for the TypeScript standards the lint rules enforce. In short: arrow functions only, one function per

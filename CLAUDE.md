@@ -29,6 +29,8 @@ Before reporting work done, run `mise run check` and confirm zero failures.
 
 Inside each layer, files are grouped by domain: `space`, `santa`, `quiz`, `sound`, `shared`.
 
+See `docs/architecture.md` for the full picture: the animation loop, how to add things, testing and design decisions.
+
 ## TypeScript standards
 
 Adapted from <https://github.com/thoroc/all-lights-green/blob/main/.claude/rules/typescript-standards.md>. Where a rule
