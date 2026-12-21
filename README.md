@@ -4,8 +4,8 @@ An interactive storybook for children: watch Earth, the Moon and the Sun move, j
 eclipse, zoom out to the solar system, and follow Santa's sleigh to the North Star. Each tab ends with a short picture
 quiz.
 
-The page is a single `index.html` with inline CSS and JavaScript. The logic is being moved into typed, tested modules
-under `src/` (see "Project layout").
+The app is a React single-page app built with Vite. This version shows the space tab: a canvas animation of Earth, the
+Moon and the planets, with buttons that change speed, view and season.
 
 ## Tooling
 
@@ -14,6 +14,9 @@ under `src/` (see "Project layout").
 | Tool versions   | [mise](https://mise.jdx.dev) (`mise.toml`, `mise.lock`) |
 | Package manager | [Bun](https://bun.sh)                                   |
 | Language        | TypeScript (strict)                                     |
+| UI              | React 19                                                |
+| Styling         | Tailwind CSS v4                                         |
+| Build           | Vite                                                    |
 | Data shapes     | [Zod](https://zod.dev)                                  |
 | Lint            | ESLint (typescript-eslint), markdownlint-cli2           |
 | Extra linters   | agnix, ctxharness, bonsai-lint, aislop (through mise)   |
@@ -46,10 +49,12 @@ hk install          # run lint, format and type checks before each commit
 
 ```text
 src/
-└── model/   Pure TypeScript: orbit and season maths, planet data, quiz data. No DOM, no React.
+├── model/       Pure TypeScript: orbit and season maths, planet data, quiz data. No DOM, no React.
+├── viewmodel/   React hooks that hold state and expose actions (sound, space).
+└── view/        React components, Tailwind styling and the canvas renderers.
 ```
 
-`index.html` is excluded from Prettier for now; it is a single large file that will be replaced.
+Dependencies point one way: `view` depends on `viewmodel`, and `viewmodel` depends on `model`.
 
 ## Contributing
 

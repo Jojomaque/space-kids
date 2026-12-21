@@ -23,6 +23,14 @@ run = "bun install --frozen-lockfile"
 description = "Format with Prettier"
 run = "bun run format"
 
+[tasks.dev]
+description = "Start the Vite dev server"
+run = "bun run dev"
+
+[tasks.build]
+description = "Type-check, then build to dist/"
+run = "bun run build"
+
 [tasks.lint]
 description = "Run ESLint"
 run = "bun run lint"
@@ -61,4 +69,4 @@ run = "markdownlint-cli2"
 
 [tasks.check]
 description = "Everything CI runs"
-depends = ["lint", "lint:md", "lint:agents", "lint:context", "complexity", "slop", "format:check", "typecheck", "test"]
+depends = ["lint", "lint:md", "lint:agents", "lint:context", "complexity", "slop", "format:check", "typecheck", "test", "build"]

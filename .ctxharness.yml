@@ -15,3 +15,17 @@ assertions:
     scanner: literalInMd
     scannerArgs:
       literal: 'README.md'
+  - id: path-vite-config-ts
+    extractor: fileExists
+    extractorArgs:
+      path: 'vite.config.ts'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'vite.config.ts'
+  - id: path-view-canvas-CanvasStage-tsx
+    extractor: fileExists
+    extractorArgs:
+      path: 'src/view/canvas/CanvasStage.tsx'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'view/canvas/CanvasStage.tsx'

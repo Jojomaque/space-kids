@@ -1,6 +1,8 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import prettier from 'eslint-config-prettier';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 import oneFunctionPerModule from './eslint-rules/one-function-per-module.js';
 
@@ -12,10 +14,14 @@ export default tseslint.config(
     files: ['src/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     plugins: {
+      'react-hooks': reactHooks,
+      'react-refresh': reactRefresh,
       local: { rules: { 'one-function-per-module': oneFunctionPerModule } },
     },
     rules: {
+      ...reactHooks.configs.recommended.rules,
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      'react-refresh/only-export-components': 'error',
       // TypeScript standards, Rule 1: arrow functions only
       'func-style': ['error', 'expression'],
       'prefer-arrow-callback': 'error',

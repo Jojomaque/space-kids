@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, format and test
+    name: Lint, format, test and build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -43,3 +43,5 @@ jobs:
         run: mise run typecheck
       - name: Test
         run: mise run test
+      - name: Build
+        run: mise run build

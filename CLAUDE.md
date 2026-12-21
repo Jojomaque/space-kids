@@ -18,11 +18,16 @@ Run through mise so tool versions match CI.
 
 Before reporting work done, run `mise run check` and confirm zero failures.
 
-## Model
+## Architecture: MVVM
 
-`src/model/` is pure TypeScript: no React, no DOM, no `Date`. Mutating functions take the state object and return
-`void`; quiz state is immutable. Every function has a collocated test. Folders are grouped by domain: `space`, `santa`,
-`quiz`, `shared`.
+- `src/model/`: pure TypeScript. No React, no DOM, no `Date`. Mutating functions take the state object and return
+  `void`; quiz state is immutable. Every function has a collocated test.
+- `src/viewmodel/`: React hooks. They own UI state, call the model, play sounds, and return plain objects and actions.
+  Side effects (audio) are injected through a `Deps` parameter with a production default.
+- `src/view/`: components, Tailwind classes and canvas renderers. Components never import from `model` to change state;
+  they call a ViewModel action. Renderers only draw what they are given.
+
+Inside each layer, files are grouped by domain: `space`, `sound`, `shared`.
 
 ## TypeScript standards
 
@@ -47,7 +52,7 @@ and Rule 10 (dotenvx; no environment variables).
 Notes on how the rules are applied:
 
 - **Zod covers data shapes** (stars, planets, simulation state, quiz). Static data is parsed with its schema when the
-  module loads.
+  module loads. Props and hook return types hold functions and refs, so they stay plain TypeScript types.
 - **Bun's coverage threshold must be a single number.** The object form (`{ line = ..., function = ... }`) was tested
   and is silently not enforced by Bun 1.4.5.
 - **Bun only reports files a test imports.** A source file no test loads is missing from the coverage table rather than
@@ -57,9 +62,9 @@ Notes on how the rules are applied:
 ## Tools
 
 Standalone tools (markdownlint-cli2, aislop, ctxharness, agnix, bonsai-lint) are installed through mise, not
-`package.json`. `package.json` holds only what the configs import (TypeScript, ESLint and its plugins, Prettier, Zod).
-`mise.lock` records checksums for every tool. Do not run Prettier over `.mise/`: it holds lock files whose digests must
-match `mise.lock`.
+`package.json`. `package.json` holds only what the build and the configs import (Vite, React, Tailwind, TypeScript,
+ESLint and its plugins, Prettier, Zod, happy-dom and Testing Library). `mise.lock` records checksums for every tool. Do
+not run Prettier over `.mise/`: it holds lock files whose digests must match `mise.lock`.
 
 agnix and bonsai-lint come from their GitHub releases because their npm packages run install scripts (mise also refuses
 bonsai-lint on npm for low downloads).
@@ -71,6 +76,20 @@ bonsai-lint on npm for low downloads).
 | `lint:context` | ctxharness        | files named in `CLAUDE.md` exist          |
 | `complexity`   | bonsai-lint       | cognitive complexity, max 15 per function |
 | `slop`         | aislop            | patterns AI tools leave behind            |
+
+## Styling
+
+Tailwind CSS v4, utility classes in the JSX. The only global CSS is `src/index.css` (Tailwind import, the font theme,
+the body background and `line-height: normal`, which matches the original page). Class names must be written in full so
+Tailwind can see them; do not build them from fragments.
+
+## Gotchas
+
+- `vite.config.ts` sets `base: '/space-kids/'` for GitHub Pages. Assets break if it does not match the repository name.
+- The canvas size follows the wrapper element; the animation loop lives in `view/canvas/CanvasStage.tsx` and calls the
+  latest `onFrame`. Per-frame state changes happen in the model through `tick`, not in React state.
+- Speed and view exist twice on purpose: in the simulation (drawn every frame) and in React state (button rings). An
+  action must update both.
 
 ## Git
 
