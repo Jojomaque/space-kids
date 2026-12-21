@@ -23,6 +23,10 @@ run = "bun run lint"
 description = "Format with Prettier"
 run = "bun run format"
 
+[tasks."format:check"]
+description = "Check formatting with Prettier"
+run = "bun run format:check"
+
 [tasks.typecheck]
 description = "Type-check with tsc"
 run = "bun run typecheck"
@@ -37,4 +41,4 @@ run = "bun run build"
 
 [tasks.check]
 description = "Everything CI runs"
-depends = ["lint", "typecheck", "test", "build"]
+depends = ["lint", "format:check", "typecheck", "test", "build"]

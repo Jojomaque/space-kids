@@ -32,15 +32,16 @@ mise run dev        # start the dev server
 
 ## Tasks
 
-| Command              | What it does                                 |
-| -------------------- | -------------------------------------------- |
-| `mise run dev`       | Vite dev server                              |
-| `mise run lint`      | ESLint                                       |
-| `mise run format`    | Prettier, writing changes                    |
-| `mise run typecheck` | `tsc --noEmit`                               |
-| `mise run test`      | Vitest with coverage                         |
-| `mise run build`     | Type-check, then build to `dist/`            |
-| `mise run check`     | Lint, type-check, test and build, as CI does |
+| Command                 | What it does                                 |
+| ----------------------- | -------------------------------------------- |
+| `mise run dev`          | Vite dev server                              |
+| `mise run lint`         | ESLint                                       |
+| `mise run format`       | Prettier, writing changes                    |
+| `mise run format:check` | Prettier, check only                         |
+| `mise run typecheck`    | `tsc --noEmit`                               |
+| `mise run test`         | Vitest with coverage                         |
+| `mise run build`        | Type-check, then build to `dist/`            |
+| `mise run check`        | Lint, type-check, test and build, as CI does |
 
 ## Project layout
 
