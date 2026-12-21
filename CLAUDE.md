@@ -97,4 +97,4 @@ Tailwind can see them; do not build them from fragments.
 
 - Work on a feature branch; never commit to `main`. Use conventional commits.
 - Pre-commit runs `hk` (Prettier, ESLint, markdownlint, `tsc`). Do not skip it. After a fresh clone, run `hk install`.
-- Pull requests and `main` run all checks in `ci.yml`.
+- Pull requests and `main` run all checks in `ci.yml`. Only a push to `main` deploys to GitHub Pages (`deploy.yml`).

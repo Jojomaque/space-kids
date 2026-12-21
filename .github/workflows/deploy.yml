@@ -3,11 +3,18 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    # Redeploy only when the site or this workflow changes.
+    # Rebuild only when site content, toolchain, or this workflow changes.
     # workflow_dispatch below stays available for a forced redeploy.
     paths:
-      - "index.html"
-      - ".github/workflows/deploy.yml"
+      - 'index.html'
+      - 'src/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - 'mise.toml'
+      - 'mise.lock'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,16 +33,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          # Authenticate mise's GitHub releases API calls so tool installs are not
+          # capped at the 60 req/hr unauthenticated rate limit.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - name: Stage the site
-        run: |
-          mkdir _site
-          cp index.html _site/
+      - name: Install dependencies
+        run: mise run install
+      - name: Build
+        run: mise run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: ./_site
+          path: ./dist
 
   deploy:
     if: github.ref == 'refs/heads/main'

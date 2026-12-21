@@ -25,6 +25,7 @@ short stories. Each tab ends with a short picture quiz.
 | Tests           | `bun test`, with a 90% coverage threshold               |
 | Git hooks       | [hk](https://hk.jdx.dev) (`hk.pkl`)                     |
 | CI              | GitHub Actions (`.github/workflows/ci.yml`)             |
+| Deployment      | GitHub Pages (`.github/workflows/deploy.yml`)           |
 
 ## Getting started
 
@@ -64,3 +65,13 @@ For the full guide (layers, the animation loop, how to add things, design decisi
 
 Read `CLAUDE.md` for the TypeScript standards the lint rules enforce. In short: arrow functions only, one function per
 file, a barrel `index.ts` in every folder, extension-free imports, and tests written before the code.
+
+## Deployment
+
+Pull requests and pushes to `main` run lint, format, test and build (`ci.yml`). Only a push to `main` that changes the
+site or its toolchain deploys `dist/` to GitHub Pages (`deploy.yml`); a manual run from another branch deploys nothing.
+
+One-off setup in the repository on GitHub: **Settings, Pages, Source: GitHub Actions**.
+
+The site is served from `/space-kids/`, which is set as `base` in `vite.config.ts`. If the repository is renamed, change
+it there.
