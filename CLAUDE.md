@@ -1,0 +1,67 @@
+# Space Kids
+
+An interactive storybook for children (canvas animation, tabs, quizzes), deployed to GitHub Pages. See `README.md` for
+setup.
+
+## Commands
+
+Run through mise so tool versions match CI.
+
+| Command              | Purpose                                     |
+| -------------------- | ------------------------------------------- |
+| `mise run check`     | Everything CI runs                          |
+| `mise run test`      | `bun test` with the coverage gate           |
+| `mise run lint`      | ESLint, including the standards rules below |
+| `mise run lint:md`   | markdownlint                                |
+| `mise run format`    | Prettier                                    |
+| `mise run typecheck` | `tsc --noEmit`                              |
+
+Before reporting work done, run `mise run check` and confirm zero failures.
+
+## Model
+
+`src/model/` is pure TypeScript: no React, no DOM, no `Date`. Mutating functions take the state object and return
+`void`; quiz state is immutable. Every function has a collocated test. Folders are grouped by domain: `space`, `santa`,
+`quiz`, `shared`.
+
+## TypeScript standards
+
+Adapted from <https://github.com/thoroc/all-lights-green/blob/main/.claude/rules/typescript-standards.md>. Where a rule
+is enforced by lint, the rule name is given.
+
+| #   | Rule                                                            | Enforced by                                                |
+| --- | --------------------------------------------------------------- | ---------------------------------------------------------- |
+| 1   | Arrow functions only, no classes, no default exports            | `func-style`, `no-restricted-syntax`                       |
+| 2   | One function per module; shared constants go in `constants.ts`  | `local/one-function-per-module`                            |
+| 3   | Every folder has an `index.ts` barrel re-exporting its siblings | By hand                                                    |
+| 4   | Tests beside the source (`foo.test.ts`); coverage at least 90%  | `bun test` with `coverageThreshold = 0.9` in `bunfig.toml` |
+| 5   | Group files by domain subfolder, not flat                       | By hand                                                    |
+| 6   | Inject I/O through parameters with production defaults          | By hand (the `random` parameters)                          |
+| 8   | TDD: write the failing test before the implementation           | By hand                                                    |
+| 9   | No file extensions and no `/index` in import paths              | `no-restricted-imports`                                    |
+| 11  | Zod schemas for shared types; derive the type with `z.infer`    | By hand (`types.ts` in each `model/` folder)               |
+
+Not applicable here: Rule 7 (Luxon; no calendar dates or durations, and animation timestamps are not wall-clock time)
+and Rule 10 (dotenvx; no environment variables).
+
+Notes on how the rules are applied:
+
+- **Zod covers data shapes** (stars, planets, simulation state, quiz). Static data is parsed with its schema when the
+  module loads.
+- **Bun's coverage threshold must be a single number.** The object form (`{ line = ..., function = ... }`) was tested
+  and is silently not enforced by Bun 1.4.5.
+- **Bun only reports files a test imports.** A source file no test loads is missing from the coverage table rather than
+  shown at 0%, so check that every new file has a test.
+- **`typescript` is pinned to 5.9** because typescript-eslint does not yet support 6.1 or later.
+
+## Tools
+
+Standalone tools (markdownlint-cli2) are installed through mise, not `package.json`. `package.json` holds only what the
+configs import (TypeScript, ESLint and its plugins, Prettier, Zod). `mise.lock` records checksums for every tool. Do not
+run Prettier over `.mise/`: it holds lock files whose digests must match `mise.lock`.
+
+## Git
+
+- Work on a feature branch; never commit to `main`. Use conventional commits.
+- Pre-commit runs `hk` (Prettier, ESLint, markdownlint, `tsc`). Do not skip it. After a fresh clone, run `hk install`.
+- Pull requests and `main` run all checks in `ci.yml`.
