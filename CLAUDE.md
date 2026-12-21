@@ -56,9 +56,21 @@ Notes on how the rules are applied:
 
 ## Tools
 
-Standalone tools (markdownlint-cli2) are installed through mise, not `package.json`. `package.json` holds only what the
-configs import (TypeScript, ESLint and its plugins, Prettier, Zod). `mise.lock` records checksums for every tool. Do not
-run Prettier over `.mise/`: it holds lock files whose digests must match `mise.lock`.
+Standalone tools (markdownlint-cli2, aislop, ctxharness, agnix, bonsai-lint) are installed through mise, not
+`package.json`. `package.json` holds only what the configs import (TypeScript, ESLint and its plugins, Prettier, Zod).
+`mise.lock` records checksums for every tool. Do not run Prettier over `.mise/`: it holds lock files whose digests must
+match `mise.lock`.
+
+agnix and bonsai-lint come from their GitHub releases because their npm packages run install scripts (mise also refuses
+bonsai-lint on npm for low downloads).
+
+| Task           | Tool              | Checks                                    |
+| -------------- | ----------------- | ----------------------------------------- |
+| `lint:md`      | markdownlint-cli2 | Markdown style                            |
+| `lint:agents`  | agnix             | `CLAUDE.md` structure and rules           |
+| `lint:context` | ctxharness        | files named in `CLAUDE.md` exist          |
+| `complexity`   | bonsai-lint       | cognitive complexity, max 15 per function |
+| `slop`         | aislop            | patterns AI tools leave behind            |
 
 ## Git
 

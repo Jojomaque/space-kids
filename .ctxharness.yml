@@ -1,0 +1,17 @@
+# ctxharness configuration: checks that the files named in the docs exist
+version: 1
+
+files:
+  include:
+    - 'CLAUDE.md'
+  exclude:
+    - 'node_modules/**'
+
+assertions:
+  - id: path-README-md
+    extractor: fileExists
+    extractorArgs:
+      path: 'README.md'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'README.md'

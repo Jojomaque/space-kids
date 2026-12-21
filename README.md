@@ -16,6 +16,7 @@ under `src/` (see "Project layout").
 | Language        | TypeScript (strict)                                     |
 | Data shapes     | [Zod](https://zod.dev)                                  |
 | Lint            | ESLint (typescript-eslint), markdownlint-cli2           |
+| Extra linters   | agnix, ctxharness, bonsai-lint, aislop (through mise)   |
 | Format          | Prettier                                                |
 | Tests           | `bun test`, with a 90% coverage threshold               |
 | Git hooks       | [hk](https://hk.jdx.dev) (`hk.pkl`)                     |

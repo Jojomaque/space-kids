@@ -62,6 +62,148 @@ checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766783865"
 
+[[tools."github:agent-sh/agnix"]]
+version = "0.59.3"
+backend = "github:agent-sh/agnix"
+specifiers = ["0.59.3"]
+
+[tools."github:agent-sh/agnix"."platforms.linux-arm64"]
+checksum = "sha256:a350ac48b1607e02b9ba8f50abff533a4b911559dde2a1f6ca832b1690436e93"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901718"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.linux-arm64-musl"]
+checksum = "sha256:a350ac48b1607e02b9ba8f50abff533a4b911559dde2a1f6ca832b1690436e93"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901718"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.linux-x64"]
+checksum = "sha256:f2e0549286fb148b2814559222129bd561db69ddc21cd3c6c05b52f3cef09ee4"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901696"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.linux-x64-baseline"]
+checksum = "sha256:f2e0549286fb148b2814559222129bd561db69ddc21cd3c6c05b52f3cef09ee4"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901696"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.linux-x64-musl"]
+checksum = "sha256:c20f39282dbf0c63e97fa79ec9b8942d227c8d3fea7ffc53af5f491e99b821b1"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901699"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:c20f39282dbf0c63e97fa79ec9b8942d227c8d3fea7ffc53af5f491e99b821b1"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901699"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.macos-arm64"]
+checksum = "sha256:f20cbf2b337e0bfeb8b328db3b265e92d933720f0774b0c9992f0fbcd153b542"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901713"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.macos-x64"]
+checksum = "sha256:8622f5d6ca49c6311f80a7a0812a5314e4122193cd0f3246f933f0da91e251ec"
+checksum_source = "mise-versions"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-jetbrains-0.59.3.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670934913"
+
+[tools."github:agent-sh/agnix"."platforms.macos-x64-baseline"]
+checksum = "sha256:8622f5d6ca49c6311f80a7a0812a5314e4122193cd0f3246f933f0da91e251ec"
+checksum_source = "mise-versions"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-jetbrains-0.59.3.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670934913"
+
+[tools."github:agent-sh/agnix"."platforms.windows-x64"]
+checksum = "sha256:b6097ee9487c61c6d028c802cff0669eb4c7f245441845bd8771cc2d17634603"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901701"
+provenance = "github-attestations"
+
+[tools."github:agent-sh/agnix"."platforms.windows-x64-baseline"]
+checksum = "sha256:b6097ee9487c61c6d028c802cff0669eb4c7f245441845bd8771cc2d17634603"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.59.3/agnix-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/670901701"
+provenance = "github-attestations"
+
+[[tools."github:ryckakas/bonsai-lint"]]
+version = "0.5.1"
+backend = "github:ryckakas/bonsai-lint"
+specifiers = ["0.5.1"]
+
+[tools."github:ryckakas/bonsai-lint"."platforms.linux-arm64"]
+checksum = "sha256:59a35225827c1f74e0c8ad2e1d3f0c25dad32f2933d2a917b5994494bcdf1421"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907294"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.linux-arm64-musl"]
+checksum = "sha256:a0d629da597325f554f846bfacbb6e6d18f720c901a8d2404c4ebba885af92c6"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907292"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.linux-x64"]
+checksum = "sha256:1b873ac3c0c16aee6433f1fae005a53fcdf2d708bbed0b0cbbbfdc20dcad4aa0"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907383"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.linux-x64-baseline"]
+checksum = "sha256:1b873ac3c0c16aee6433f1fae005a53fcdf2d708bbed0b0cbbbfdc20dcad4aa0"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907383"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.linux-x64-musl"]
+checksum = "sha256:29f9090c016798ab7ee629b482e098241de2d0ae02fb7ae97ed3dcb0c4b5774f"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907400"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:29f9090c016798ab7ee629b482e098241de2d0ae02fb7ae97ed3dcb0c4b5774f"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907400"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.macos-arm64"]
+checksum = "sha256:1b44a791e526808c1e99ba590ada8ca606e8c7dd9b2b3fb94fe040a1a4e7c060"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907291"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.macos-x64"]
+checksum = "sha256:fbbda206944a662b9a2bc30aff08bf6abf44833b68f7652ef4c92c5ba444d633"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907360"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.macos-x64-baseline"]
+checksum = "sha256:fbbda206944a662b9a2bc30aff08bf6abf44833b68f7652ef4c92c5ba444d633"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907360"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.windows-x64"]
+checksum = "sha256:043eadb24e95be872af24a93452e72a6d4d861829085cd43db76e94f69472dcd"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907377"
+provenance = "github-attestations"
+
+[tools."github:ryckakas/bonsai-lint"."platforms.windows-x64-baseline"]
+checksum = "sha256:043eadb24e95be872af24a93452e72a6d4d861829085cd43db76e94f69472dcd"
+url = "https://github.com/ryckakas/bonsai-lint/releases/download/v0.5.1/bonsai-lint-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/ryckakas/bonsai-lint/releases/assets/727907377"
+provenance = "github-attestations"
+
 [[tools.hk]]
 version = "2.18.0"
 backend = "packslip:github.com/jdx/hk"
@@ -173,6 +315,18 @@ url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip"
 [tools.node."platforms.windows-x64-baseline"]
 checksum = "sha256:97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
 url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip"
+
+[[tools."npm:aislop"]]
+version = "0.24.0"
+aube = { path = ".mise/locks/npm-aislop/0.24.0", digest = "sha256:47d7c57a91b75d6c8bde205fe6cd122b3de34005f9120be4e4dd54f41a11b714" }
+backend = "npm:aislop"
+specifiers = ["0.24.0"]
+
+[[tools."npm:ctxharness"]]
+version = "0.4.6"
+aube = { path = ".mise/locks/npm-ctxharness/0.4.6", digest = "sha256:1a7795238b22d199df80ffc7b9757e49ff57033c5e1af3032e6e2ba554bdaf85" }
+backend = "npm:ctxharness"
+specifiers = ["0.4.6"]
 
 [[tools."npm:markdownlint-cli2"]]
 version = "0.23.2"
