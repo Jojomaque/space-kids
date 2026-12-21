@@ -1,0 +1,38 @@
+# ctxharness configuration: checks that the files named in the docs exist
+version: 1
+
+files:
+  include:
+    - 'CLAUDE.md'
+  exclude:
+    - 'node_modules/**'
+
+assertions:
+  - id: path-README-md
+    extractor: fileExists
+    extractorArgs:
+      path: 'README.md'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'README.md'
+  - id: path-vite-config-ts
+    extractor: fileExists
+    extractorArgs:
+      path: 'vite.config.ts'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'vite.config.ts'
+  - id: path-view-canvas-CanvasStage-tsx
+    extractor: fileExists
+    extractorArgs:
+      path: 'src/view/canvas/CanvasStage.tsx'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'view/canvas/CanvasStage.tsx'
+  - id: path-docs-architecture-md
+    extractor: fileExists
+    extractorArgs:
+      path: 'docs/architecture.md'
+    scanner: literalInMd
+    scannerArgs:
+      literal: 'docs/architecture.md'
