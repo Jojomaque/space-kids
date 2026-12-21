@@ -27,7 +27,7 @@ Before reporting work done, run `mise run check` and confirm zero failures.
 - `src/view/`: components, Tailwind classes and canvas renderers. Components never import from `model` to change state;
   they call a ViewModel action. Renderers only draw what they are given.
 
-Inside each layer, files are grouped by domain: `space`, `quiz`, `sound`, `shared`.
+Inside each layer, files are grouped by domain: `space`, `santa`, `quiz`, `sound`, `shared`.
 
 ## TypeScript standards
 

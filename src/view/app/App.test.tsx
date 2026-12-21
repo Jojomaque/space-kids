@@ -10,8 +10,18 @@ const setup = () => {
 };
 
 describe('App', () => {
-  it('shows the space tab', () => {
-    const { getByRole } = setup();
+  it('opens on the space tab', () => {
+    const { getByRole, queryByRole } = setup();
+    expect(getByRole('heading', { name: /Storybook Explorer/ })).toBeTruthy();
+    expect(queryByRole('heading', { name: /Santa's Sleigh/ })).toBeNull();
+  });
+
+  it('switches between the two tabs', () => {
+    const { getByRole, queryByRole } = setup();
+    fireEvent.click(getByRole('button', { name: /Santa/ }));
+    expect(getByRole('heading', { name: /Santa's Sleigh/ })).toBeTruthy();
+    expect(queryByRole('heading', { name: /Storybook Explorer/ })).toBeNull();
+    fireEvent.click(getByRole('button', { name: /Space Explorer/ }));
     expect(getByRole('heading', { name: /Storybook Explorer/ })).toBeTruthy();
   });
 
@@ -21,13 +31,16 @@ describe('App', () => {
     expect(getByText(/Summer in the North/)).toBeTruthy();
   });
 
-  it('cheers a correct quiz answer', () => {
-    const { getByText } = setup();
+  it('keeps quiz answers when switching tabs', () => {
+    const { getByText, getByRole } = setup();
     fireEvent.click(getByText(/Sleepy Owl/));
+    expect(getByText(FEEDBACK_CORRECT)).toBeTruthy();
+    fireEvent.click(getByRole('button', { name: /Santa/ }));
+    fireEvent.click(getByRole('button', { name: /Space Explorer/ }));
     expect(getByText(FEEDBACK_CORRECT)).toBeTruthy();
   });
 
-  it('encourages another try after a wrong answer', () => {
+  it('tells the child when an answer is wrong', () => {
     const { getByText } = setup();
     fireEvent.click(getByText(/Morning Bird/));
     expect(getByText(FEEDBACK_WRONG)).toBeTruthy();

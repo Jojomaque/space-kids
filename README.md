@@ -4,8 +4,9 @@ An interactive storybook for children: watch Earth, the Moon and the Sun move, j
 eclipse, zoom out to the solar system, and follow Santa's sleigh to the North Star. Each tab ends with a short picture
 quiz.
 
-The app is a React single-page app built with Vite. This version shows the space tab: a canvas animation of Earth, the
-Moon and the planets, with buttons that change speed, view and season, and a short picture quiz.
+The app is a React single-page app built with Vite. It has two tabs. The space tab animates Earth, the Moon and the
+planets, with buttons that change speed, view and season. The Santa tab follows the sleigh to the North Star in four
+short stories. Each tab ends with a short picture quiz.
 
 ## Tooling
 
@@ -50,7 +51,7 @@ hk install          # run lint, format and type checks before each commit
 ```text
 src/
 ├── model/       Pure TypeScript: orbit and season maths, planet data, quiz data. No DOM, no React.
-├── viewmodel/   React hooks that hold state and expose actions (sound, space, quiz).
+├── viewmodel/   React hooks that hold state and expose actions (sound, space, santa, quiz).
 └── view/        React components, Tailwind styling and the canvas renderers.
 ```
 
