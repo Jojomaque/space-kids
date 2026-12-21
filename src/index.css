@@ -5,6 +5,10 @@
 }
 
 @layer base {
+  html {
+    line-height: normal;
+  }
+
   body {
     background-color: #070d24;
   }
