@@ -1,8 +1,16 @@
+[settings]
+lockfile = true
+
 [tools]
 bun = "1.4"
 node = "24"
 hk = "2.18"
 pkl = "latest"
+"npm:markdownlint-cli2" = "0.23.2"
+"npm:aislop" = "0.24.0"
+"npm:ctxharness" = "0.4.6"
+"github:ryckakas/bonsai-lint" = "0.5.1"
+"github:agent-sh/agnix" = "0.59.3"
 
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]
@@ -22,6 +30,22 @@ run = "bun run lint"
 [tasks.format]
 description = "Format with Prettier"
 run = "bun run format"
+
+[tasks."lint:agents"]
+description = "Lint AI agent config files (CLAUDE.md) with agnix"
+run = "agnix ."
+
+[tasks."lint:context"]
+description = "Check that docs match the repository with ctxharness"
+run = "ctxharness check"
+
+[tasks.complexity]
+description = "Cognitive complexity with bonsai-lint"
+run = "bonsai-lint src --over typescript=15"
+
+[tasks.slop]
+description = "Quality gate for AI-generated code with aislop"
+run = "aislop ci"
 
 [tasks."lint:md"]
 description = "Lint Markdown"
@@ -45,4 +69,4 @@ run = "bun run build"
 
 [tasks.check]
 description = "Everything CI runs"
-depends = ["lint", "lint:md", "format:check", "typecheck", "test", "build"]
+depends = ["lint", "lint:md", "lint:agents", "lint:context", "complexity", "slop", "format:check", "typecheck", "test", "build"]

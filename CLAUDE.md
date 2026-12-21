@@ -53,6 +53,24 @@ Deviations from the source file, on purpose:
   tests would widen the gate.
 - **Components and hooks count as functions** for Rule 2, so each lives in its own file.
 
+## Tools
+
+Standalone tools (markdownlint-cli2, aislop, ctxharness, agnix, bonsai-lint) are installed through mise, not
+`package.json`. `package.json` holds only what the build and the configs import (Vite, React, Tailwind, TypeScript,
+ESLint and its plugins, Prettier, Vitest). `mise.lock` records checksums for every tool; agnix and bonsai-lint come from
+their GitHub releases because their npm packages run install scripts.
+
+| Task           | Tool              | Checks                                                      |
+| -------------- | ----------------- | ----------------------------------------------------------- |
+| `lint:md`      | markdownlint-cli2 | Markdown style                                              |
+| `lint:agents`  | agnix             | `CLAUDE.md` structure and rules                             |
+| `lint:context` | ctxharness        | files named in `CLAUDE.md` exist                            |
+| `complexity`   | bonsai-lint       | cognitive complexity, max 15 per function                   |
+| `slop`         | aislop            | patterns AI tools leave behind; known false positives below |
+
+aislop reports two warnings that are left as they are: `role="img"` on the canvas (a canvas has no native `<img>`
+equivalent) and similar-looking quiz data blocks in `src/model/quiz/constants.ts`.
+
 ## Styling
 
 Tailwind CSS v4, utility classes in the JSX. The only global CSS is `src/index.css` (Tailwind import, the font theme and

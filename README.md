@@ -8,18 +8,19 @@ Live site: <https://jojomaque.github.io/space-kids/>
 
 ## Stack
 
-| Concern         | Tool                                                           |
-| --------------- | -------------------------------------------------------------- |
-| Tool versions   | [mise](https://mise.jdx.dev) (`mise.toml`)                     |
-| Package manager | [Bun](https://bun.sh)                                          |
-| Language        | TypeScript (strict)                                            |
-| UI              | React 19                                                       |
-| Styling         | Tailwind CSS v4                                                |
-| Build           | Vite                                                           |
-| Lint, format    | ESLint (typescript-eslint), Prettier                           |
-| Tests           | Vitest, with a 90% coverage gate on the model                  |
-| Git hooks       | [hk](https://hk.jdx.dev) (`hk.pkl`)                            |
-| Deployment      | GitHub Actions to GitHub Pages (`.github/workflows/pages.yml`) |
+| Concern         | Tool                                                                               |
+| --------------- | ---------------------------------------------------------------------------------- |
+| Tool versions   | [mise](https://mise.jdx.dev) (`mise.toml`)                                         |
+| Package manager | [Bun](https://bun.sh)                                                              |
+| Language        | TypeScript (strict)                                                                |
+| UI              | React 19                                                                           |
+| Styling         | Tailwind CSS v4                                                                    |
+| Build           | Vite                                                                               |
+| Lint, format    | ESLint (typescript-eslint), Prettier                                               |
+| Extra linters   | markdownlint-cli2, agnix, ctxharness, bonsai-lint, aislop (installed through mise) |
+| Tests           | Vitest, with a 90% coverage gate on the model                                      |
+| Git hooks       | [hk](https://hk.jdx.dev) (`hk.pkl`)                                                |
+| Deployment      | GitHub Actions to GitHub Pages (`.github/workflows/pages.yml`)                     |
 
 ## Getting started
 
