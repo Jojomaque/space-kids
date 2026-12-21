@@ -4,7 +4,7 @@ import {
   type QuestionState,
   type QuizQuestion,
 } from '../../model';
-import { QuizOption } from './QuizOption';
+import { OptionButton } from './OptionButton';
 
 type QuizCardProps = {
   question: QuizQuestion;
@@ -19,7 +19,7 @@ export const QuizCard = ({ question, state, onAnswer }: QuizCardProps) => (
       const result = state?.results[index];
       const status = result === undefined ? 'idle' : result ? 'correct' : 'wrong';
       return (
-        <QuizOption
+        <OptionButton
           key={option.label}
           label={option.label}
           status={status}

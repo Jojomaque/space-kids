@@ -29,7 +29,7 @@ Inside each layer, files are grouped by domain: `space`, `santa`, `quiz`, `sound
 
 ## TypeScript standards
 
-Adapted from https://github.com/thoroc/all-lights-green/blob/main/.claude/rules/typescript-standards.md. Where a rule
+Adapted from <https://github.com/thoroc/all-lights-green/blob/main/.claude/rules/typescript-standards.md>. Where a rule
 is enforced by lint, the rule name is given.
 
 | #   | Rule                                                            | Enforced by                           |

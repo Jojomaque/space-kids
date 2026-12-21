@@ -22,6 +22,8 @@ jobs:
       - run: mise run install
       - name: Lint
         run: mise run lint
+      - name: Lint Markdown
+        run: mise run lint:md
       - name: Check formatting
         run: mise run format:check
       - name: Type-check

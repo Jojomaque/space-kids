@@ -4,6 +4,11 @@ import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtin
 local linters = new Mapping<String, Step> {
   ["prettier"] = Builtins.prettier
   ["eslint"] = Builtins.eslint
+  ["markdownlint"] {
+    glob = List("*.md")
+    check = "markdownlint-cli2 {{files}}"
+    fix = "markdownlint-cli2 --fix {{files}}"
+  }
   ["tsc"] {
     glob = List("*.ts", "tsconfig.json")
     check = "bunx tsc --noEmit"
