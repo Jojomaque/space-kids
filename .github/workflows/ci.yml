@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint and format
+    name: Lint, format and test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,7 +25,13 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install dependencies
         run: mise run install
+      - name: Lint
+        run: mise run lint
       - name: Lint Markdown
         run: mise run lint:md
       - name: Check formatting
         run: mise run format:check
+      - name: Type-check
+        run: mise run typecheck
+      - name: Test
+        run: mise run test

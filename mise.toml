@@ -19,6 +19,18 @@ run = "bun install --frozen-lockfile"
 description = "Format with Prettier"
 run = "bun run format"
 
+[tasks.lint]
+description = "Run ESLint"
+run = "bun run lint"
+
+[tasks.typecheck]
+description = "Type-check with tsc"
+run = "bun run typecheck"
+
+[tasks.test]
+description = "Run bun test with the coverage gate"
+run = "bun run test"
+
 [tasks."format:check"]
 description = "Check formatting with Prettier"
 run = "bun run format:check"
@@ -29,4 +41,4 @@ run = "markdownlint-cli2"
 
 [tasks.check]
 description = "Everything CI runs"
-depends = ["lint:md", "format:check"]
+depends = ["lint", "lint:md", "format:check", "typecheck", "test"]
